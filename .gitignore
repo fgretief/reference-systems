@@ -19,6 +19,7 @@ __pycache__/
 *.jou
 *.log
 vivado_out/
+libero_out/
 
 # Composer checkout of tools/check_hdl.py
 .composer/

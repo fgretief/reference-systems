@@ -1,6 +1,9 @@
 [submodule "cores/open-logic-ft"]
 	path = cores/open-logic-ft
 	url = https://github.com/open-space-hdl/open-logic-ft.git
+[submodule "cores/openwire"]
+	path = cores/openwire
+	url = https://github.com/open-space-hdl/openwire.git
 [submodule "cores/openrmap"]
 	path = cores/openrmap
 	url = https://github.com/open-space-hdl/openrmap.git
@@ -16,3 +19,6 @@
 [submodule "cores/opencompact"]
 	path = cores/opencompact
 	url = https://github.com/open-space-hdl/opencompact.git
+[submodule "cores/opendma"]
+	path = cores/opendma
+	url = https://github.com/open-space-hdl/opencan.git

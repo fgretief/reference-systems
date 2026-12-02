@@ -1,0 +1,123 @@
+# Digi-Key SmartFusion2 Maker Board (M2S010-TQ144). Pin numbers from the
+# M2S010-MKR-KIT schematic Rev 1.0 and the quick-start guide.
+#
+# Bank voltages on this board:
+#   Bank 7 (UART)  3.3V  → LVCMOS33
+#   Bank 2 (MOD1)  3.3V  → LVCMOS33
+#   Bank 6 (clock) 2.5V  → LVCMOS25
+#   Bank 0 (LEDs)  2.5V  → LVCMOS25
+
+# 50 MHz oscillator. MSIOD84PB6 / CCC_NE1_CLKI2.
+set_io {MCCC_CLK_BASE} \
+    -pinname 23 \
+    -fixed yes \
+    -iostd LVCMOS25 \
+    -DIRECTION INPUT
+
+# FT4232 USB UART. USB_UART_TXD is the FTDI transmit into the FPGA.
+set_io {MMUART_0_RXD_F2M} \
+    -pinname 1 \
+    -fixed yes \
+    -iostd LVCMOS33 \
+    -DIRECTION INPUT
+
+set_io {MMUART_0_TXD_M2F} \
+    -pinname 2 \
+    -fixed yes \
+    -iostd LVCMOS33 \
+    -DIRECTION OUTPUT
+
+# USER_PB1 (SW1) pin 143 and USER_PB2 (SW2) pin 144, Bank 0.
+# Each switch ties its pin to 2.5 V. A pulldown holds it low, so the pin is high while pressed.
+set_io {User_Pb1} \
+    -pinname 143 \
+    -fixed yes \
+    -iostd LVCMOS25 \
+    -DIRECTION INPUT
+
+set_io {User_Pb2} \
+    -pinname 144 \
+    -fixed yes \
+    -iostd LVCMOS25 \
+    -DIRECTION INPUT
+
+# User LEDs D2-D9, active low. Bit 0 is LED0 (QSG mapping).
+set_io {Led[0]} \
+    -pinname 117 \
+    -fixed yes \
+    -iostd LVCMOS25 \
+    -DIRECTION OUTPUT
+
+set_io {Led[1]} \
+    -pinname 118 \
+    -fixed yes \
+    -iostd LVCMOS25 \
+    -DIRECTION OUTPUT
+
+set_io {Led[2]} \
+    -pinname 122 \
+    -fixed yes \
+    -iostd LVCMOS25 \
+    -DIRECTION OUTPUT
+
+set_io {Led[3]} \
+    -pinname 123 \
+    -fixed yes \
+    -iostd LVCMOS25 \
+    -DIRECTION OUTPUT
+
+set_io {Led[4]} \
+    -pinname 124 \
+    -fixed yes \
+    -iostd LVCMOS25 \
+    -DIRECTION OUTPUT
+
+set_io {Led[5]} \
+    -pinname 125 \
+    -fixed yes \
+    -iostd LVCMOS25 \
+    -DIRECTION OUTPUT
+
+set_io {Led[6]} \
+    -pinname 128 \
+    -fixed yes \
+    -iostd LVCMOS25 \
+    -DIRECTION OUTPUT
+
+set_io {Led[7]} \
+    -pinname 129 \
+    -fixed yes \
+    -iostd LVCMOS25 \
+    -DIRECTION OUTPUT
+
+# SpaceWire on MOD1 (ESP8266 footprint, module not populated).
+# Single-ended FPGA pins; LVDS drivers/receivers sit off-board.
+#
+#   MOD1 pin   ESP8266 net   FPGA pin   SpaceWire
+#   2          TXO           83         Spw_DIn
+#   7          RXI           82         Spw_DOut
+#   3          GPIO2         81         Spw_SIn
+#   5          GPIO0         93         Spw_SOut
+set_io {Spw_DIn} \
+    -pinname 83 \
+    -fixed yes \
+    -iostd LVCMOS33 \
+    -DIRECTION INPUT
+
+set_io {Spw_SIn} \
+    -pinname 81 \
+    -fixed yes \
+    -iostd LVCMOS33 \
+    -DIRECTION INPUT
+
+set_io {Spw_DOut} \
+    -pinname 82 \
+    -fixed yes \
+    -iostd LVCMOS33 \
+    -DIRECTION OUTPUT
+
+set_io {Spw_SOut} \
+    -pinname 93 \
+    -fixed yes \
+    -iostd LVCMOS33 \
+    -DIRECTION OUTPUT
